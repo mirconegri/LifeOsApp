@@ -1,4 +1,4 @@
-# 📱 LifeOS
+# LifeOS
 
 [![React Native](https://img.shields.io/badge/React_Native-0.81.5-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
 [![Expo](https://img.shields.io/badge/Expo-SDK_54-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Orion Store](https://img.shields.io/badge/Get_it_on-Orion_Store-8A2BE2?style=for-the-badge)](https://rookieenough.github.io/Orion-Data/redirect.html?id=lifeos)
 
-> 🌐 <a href="https://lifeosapp.mirconegri.com" target="blank">Visit the project website</a>
+> **[Visit the project website](https://lifeosapp.mirconegri.com)**
 
 A personal life management app for Android. One place for university exams, finances, tasks, groceries, goals, notes, and links — everything stored locally on-device, with no account, no backend, and no subscription required.
 
@@ -35,17 +35,17 @@ Built out of frustration with having a different app for every life domain — o
 
 | ![Onboarding](assets/name.png) | ![Degree Setup](assets/uni_selection.png) | ![Priorities](assets/what_matters.png) |
 |:--:|:--:|:--:|
-| **Onboarding — Your Name** | **Onboarding — Degree Setup** | **Onboarding — What Matters Most** | 
+| **Onboarding — Your Name** | **Onboarding — Degree Setup** | **Onboarding — What Matters Most** |
 
-| ![All Set](assets/all_set.png) | ![Home](assets/home.png) | 
+| ![All Set](assets/all_set.png) | ![Home](assets/home.png) |
 |:--:|:--:|
-| **Onboarding — All Set** | **Home Dashboard** | 
+| **Onboarding — All Set** | **Home Dashboard** |
 
-| ![University](assets/uni.png) | ![Tasks](assets/tasks.png) | 
+| ![University](assets/uni.png) | ![Tasks](assets/tasks.png) |
 |:--:|:--:|
 | **University and Exams** | **Tasks** *(incl. recurring habits)* |
 
-| ![Finances](assets/finances.png) | ![Statistics](assets/stats.png) | 
+| ![Finances](assets/finances.png) | ![Statistics](assets/stats.png) |
 |:--:|:--:|
 | **Finance Tracker** | **Statistics** |
 
@@ -167,7 +167,6 @@ Resolved by the redesign: the drawer/status-bar overlap, the Android back button
 | AsyncStorage | 2.2.0 | Sole persistence layer — SQLite migration is a tracked roadmap item |
 | New Architecture | — | `newArchEnabled: true` in `app.config.js` |
 
-
 ## Architecture
 
 All data lives on-device via AsyncStorage under a `lifeos_` key prefix. No backend, no authentication, no network calls at runtime.
@@ -182,13 +181,12 @@ All data lives on-device via AsyncStorage under a `lifeos_` key prefix. No backe
 | `UniScreen` | Credits ring, stat row, grouped exams, Grade Simulator |
 | `JournalScreen` | Unified tasks and habits — presented in the UI as Tasks |
 | `FinancesScreen` | Balance hero, monthly chart, date-grouped transactions |
-| `StatsScreen` | Cross-section analytics, tonal charts, study heatmap |
+| `StatsScreen` | Cross-section analytics, tonal charts |
 | `GroceriesScreen` | Shopping checklist |
 | `GoalsScreen` | Numeric progress goals |
 | `NotesScreen` | Notes with tags |
 | `LinksScreen` | Bookmarks with star and reorder |
 | `SettingsScreen` | Full-screen modal: module switches, backup export/import, version |
-
 
 ### Key Components
 
@@ -218,7 +216,7 @@ All data lives on-device via AsyncStorage under a `lifeos_` key prefix. No backe
 
 ## Design Decisions
 
-**Why Material 3 Expressive with tonal depth?** The previous look used 1 px hairline borders, card shadows and translucent "glass" to separate surfaces. On Android `BlurView` never actually blurred (it renders as a flat tint before SDK 55), and hairlines read as clutter. The redesign uses M3's tonal surface ladder (`surfaceContainerLow` → `surfaceContainerHighest`), large radii, scalloped shapes and wavy progress instead: depth comes from colour layering, and the only shadow in the app is the floating nav pill. Motion is Reanimated-only, on the UI thread, honouring Reduce Motion.
+**Why Material 3 Expressive with tonal depth?** The previous look used 1 px hairline borders, card shadows and translucent "glass" to separate surfaces. On Android `BlurView` never actually blurred (it renders as a flat tint before SDK 55), and hairlines read as clutter. The redesign uses M3's tonal surface ladder (`surfaceContainerLow` to `surfaceContainerHighest`), large radii, scalloped shapes and wavy progress instead: depth comes from colour layering, and the only shadow in the app is the floating nav pill. Motion is Reanimated-only, on the UI thread, honouring Reduce Motion.
 
 **Why AsyncStorage instead of SQLite?** AsyncStorage was chosen to minimize native build complexity during the prototyping phase — it requires no native module compilation, works out of the box with Expo Go, and is sufficient for the current data volume (at most a few hundred records per section). The tradeoff is a flat key-value model that makes relational queries verbose. Migrating to `expo-sqlite` is a tracked roadmap item for when the data model stabilizes.
 
@@ -236,7 +234,7 @@ LifeOS/
 ├── app.config.js                 # Expo config (package: com.mylifeos.app)
 ├── eas.json                      # EAS Build profiles (preview APK / production AAB)
 ├── package.json
-├── docs/redesign/PLAN.md         # Design audit, decisions and phase log
+├── assets/                       # App icon, splash, and screenshots used in this README
 ├── src/
 │   ├── config/
 │   │   ├── colors.js             # M3 roles, legacy aliases, module tones, tonal()
@@ -254,7 +252,7 @@ LifeOS/
 │   │                             # Card, StatCard, BarChart, DatePicker, GradeSelector,
 │   │                             # TagInput, CustomAlert, DraggableList, FadeSlideIn
 │   └── screens/                  # One file per screen — see Architecture table above
-└── images/                       # UI screenshots used in this README
+└── .github/workflows/            # CI: CodeQL, dependency review, PR checks, preview/production builds
 ```
 
 ## Getting Started
@@ -329,21 +327,9 @@ The following are explicitly planned and not yet implemented. Play Store publica
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes with a clear message
-4. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
-For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/LifeOsApp/issues).
-
-### Author
-
-**Mirco Negri** — Computer Science @ UniTrento
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
+Maintained by **Mirco Negri** — Computer Science @ UniTrento.
 
 ## License
 
