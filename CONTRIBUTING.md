@@ -18,4 +18,6 @@ For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/LifeOsA
 - Follow the existing design tokens — `M3` roles and `MODULE_TONES` in `src/config/colors.js`, `SHAPE`, `SPACING`, `SPRING` in `src/config/designSystem.js` — instead of hard-coding colors, radii, or spacing in screens.
 - Animations run on the UI thread via Reanimated shared values; do not put continuous values (scroll, nav visibility, progress) in React state.
 - Before opening a PR, run the honest gates from the README: `expo-doctor`, `expo install --check`, and `expo export`.
+- Keep the version in sync: `package.json` and `package-lock.json` must match `app.config.js` (`expo.version`, currently `1.2.0`), and bump the Android `versionCode` with each release. Settings and backup files report the `app.config.js` version, so a stale `package.json` version makes the repo disagree with the shipped app.
+- EAS builds need the EAS CLI (`npm install -g eas-cli`, `>= 5.0.0`) and an Expo account. All current profiles build APKs; switching `production` to an App Bundle for Google Play is a maintainer decision — do not change `eas.json` build types in a drive-by PR.
 - Screenshots in `assets/` are referenced by the README — if you change a screen's look, update the matching screenshot.
