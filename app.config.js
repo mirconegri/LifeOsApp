@@ -5,13 +5,7 @@ module.exports = {
     version: "1.2.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
-    splash: {
-      image: "./assets/splash-icon.png",
-      resizeMode: "contain",
-      backgroundColor: "#0a0a0f"
-    },
     userInterfaceStyle: "dark",
-    newArchEnabled: true,
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.lifeos.app"
@@ -31,7 +25,16 @@ module.exports = {
     },
     plugins: [
       "expo-asset",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          image: "./assets/splash-icon.png",
+          imageWidth: 200,
+          resizeMode: "contain",
+          backgroundColor: "#0a0a0f"
+        }
+      ]
     ]
   }
 };
