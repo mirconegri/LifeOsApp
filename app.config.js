@@ -2,7 +2,7 @@ module.exports = {
   expo: {
     name: "LifeOS",
     slug: "lifeos",
-    version: "1.2.0",
+    version: "1.3.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "dark",
@@ -12,7 +12,7 @@ module.exports = {
     },
     android: {
       package: "com.mylifeos.app",
-      versionCode: 2,
+      versionCode: 3,
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#0a0a0f"
