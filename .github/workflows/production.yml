@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -53,3 +56,14 @@ jobs:
           name: lifeos-apk-${{ github.ref_name }}
           path: lifeos-${{ github.ref_name }}.apk
           retention-days: 90
+
+      - name: Publish APK to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv "lifeos-${{ github.ref_name }}.apk" "LifeOS-${{ github.ref_name }}.apk"
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" "LifeOS-${{ github.ref_name }}.apk" --clobber
+          else
+            gh release create "${{ github.ref_name }}" "LifeOS-${{ github.ref_name }}.apk" --title "LifeOS ${{ github.ref_name }}" --generate-notes
+          fi

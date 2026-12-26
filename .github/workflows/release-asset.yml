@@ -1,0 +1,31 @@
+name: Attach APK to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Production Build run holding the APK artifact
+        required: true
+      tag:
+        description: Release tag to attach the APK to
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK artifact from the build run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.run_id }}" --repo "${{ github.repository }}" --name "lifeos-apk-${{ inputs.tag }}" --dir apk
+
+      - name: Upload APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv "apk/lifeos-${{ inputs.tag }}.apk" "LifeOS-${{ inputs.tag }}.apk"
+          gh release upload "${{ inputs.tag }}" "LifeOS-${{ inputs.tag }}.apk" --repo "${{ github.repository }}" --clobber
