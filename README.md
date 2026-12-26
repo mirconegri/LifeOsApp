@@ -1,7 +1,7 @@
 # LifeOS
 
-[![React Native](https://img.shields.io/badge/React_Native-0.81.5-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
-[![Expo](https://img.shields.io/badge/Expo-SDK_54-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-0.88.2-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
+[![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
 [![Status](https://img.shields.io/badge/Status-In_Development-orange?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Orion Store](https://img.shields.io/badge/Get_it_on-Orion_Store-8A2BE2?style=for-the-badge)](https://rookieenough.github.io/Orion-Data/redirect.html?id=lifeos)
@@ -166,23 +166,23 @@ Resolved by the redesign: the drawer/status-bar overlap, the Android back button
 
 | Dependency | Version | Notes |
 |---|---|---|
-| React Native | 0.81.5 | |
-| React | 19.1.0 | |
-| Expo SDK | 54 | |
-| react-native-reanimated | 4.1.x | Every animation runs on the UI thread through shared values/worklets |
+| React Native | 0.88.2 | |
+| React | 19.3.0 | |
+| Expo SDK | 58 | |
+| react-native-reanimated | 4.7.x | Every animation runs on the UI thread through shared values/worklets |
 | react-native-svg | 15.12.1 | Scalloped blob shapes, wavy progress indicators, gradients |
 | expo-font + @expo-google-fonts/space-grotesk | 14.0.x / 0.4.x | Space Grotesk 400/500/600/700, loaded behind the first-paint gate |
 | expo-haptics | 15.0.8 | Press ticks; lazily required with a `Vibration` fallback for old dev clients |
 | expo-blur | 15.0.8 | Still installed but no longer imported: the redesign uses solid tonal surfaces only |
 | react-native-safe-area-context | 5.6.x | Edge-to-edge insets for screens, modals and the floating nav |
 | react-native-gesture-handler | 2.28.x | Drag-to-reorder gestures on Tasks, Notes and Links |
-| react-native-worklets | 0.5.1 | Worklet runtime required by Reanimated 4 |
+| react-native-worklets | 0.13.3 | Worklet runtime required by Reanimated 4 |
 | lucide-react-native | 1.57.x | Icons, funnelled through `src/components/Icon.js` |
 | AsyncStorage | 2.2.0 | Sole persistence layer — SQLite migration is a tracked roadmap item |
 | expo-document-picker + expo-file-system + expo-sharing | 14.0.x / 19.0.x / 14.0.x | Backup export/import in Settings (`src/data/backup.js`) |
 | expo-constants | 18.0.x | Reads the shipped version from the Expo config (Settings, backup files) |
 | expo-dev-client | 6.0.x | Development builds for the `development` EAS profile |
-| expo-asset, expo-linking, expo-status-bar, expo-system-ui, expo-web-browser | SDK 54 | Expo runtime modules and config plugins declared in `app.config.js` |
+| expo-asset, expo-linking, expo-splash-screen, expo-status-bar, expo-system-ui, expo-web-browser | SDK 58 | Expo runtime modules and config plugins declared in `app.config.js` |
 | @react-navigation/native + bottom-tabs, react-native-screens | 7.0.x / 4.16.x | Installed but not yet imported — navigation is still hand-rolled (see Roadmap) |
 | babel-preset-expo | 54.0.x | Babel preset (`babel.config.js`); TypeScript 5.9 is a dev-only dependency |
 | New Architecture | — | `newArchEnabled: true` in `app.config.js` |
@@ -251,7 +251,7 @@ All data lives on-device via AsyncStorage under a `lifeos_` key prefix. No backe
 ```
 LifeOS/
 ├── App.js                        # Root — screen history, global state, fonts, shell
-├── app.config.js                 # Expo config (package: com.mylifeos.app, version 1.2.0)
+├── app.config.js                 # Expo config (package: com.mylifeos.app, version 1.3.0)
 ├── eas.json                      # EAS Build profiles (development / preview / production, all APK)
 ├── babel.config.js               # babel-preset-expo
 ├── metro.config.js               # Metro bundler config
@@ -292,7 +292,7 @@ LifeOS/
 ### Prerequisites
 
 - Node.js and npm (CI builds with Node 24)
-- [Expo Go](https://expo.dev/go) for SDK 54 on an Android device, or an Android emulator
+- [Expo Go](https://expo.dev/go) for SDK 58 on an Android device, or an Android emulator
 - For EAS builds: the EAS CLI (`npm install -g eas-cli`) and an Expo account — `eas.json` requires CLI `>= 5.0.0`
 
 ### Installation
@@ -329,9 +329,9 @@ No `.env` file and no API keys required. Configuration lives in two files:
 
 | File | Purpose |
 |---|---|
-| `app.config.js` | Expo metadata — app name, Android package `com.mylifeos.app`, version `1.2.0` (Android `versionCode` 2), EAS project ID, `newArchEnabled` flag; this version is what Settings and backup files report |
+| `app.config.js` | Expo metadata — app name, Android package `com.mylifeos.app`, version `1.3.0` (Android `versionCode` 3), EAS project ID; this version is what Settings and backup files report |
 | `eas.json` | EAS Build profiles — `development` (dev-client APK), `preview` (APK) and `production` (APK) |
-| `package.json` | Dependency manifest; its `version` is kept in sync with `app.config.js` (currently `1.2.0`) |
+| `package.json` | Dependency manifest; its `version` is kept in sync with `app.config.js` (currently `1.3.0`) |
 
 All user data is persisted via AsyncStorage under keys prefixed with `lifeos_`, entirely on-device.
 
