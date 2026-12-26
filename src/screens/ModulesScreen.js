@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   hint: {
-    color: M3.outline,
+    color: M3.onSurfaceVariant,
     marginTop: SPACING.md,
   },
   sectionTitle: {

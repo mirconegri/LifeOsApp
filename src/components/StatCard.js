@@ -15,7 +15,7 @@ export function StatCard({ label, value, sub, color = M3.primary, trend, icon })
     <View style={styles.card}>
       <View style={styles.labelRow}>
         {icon ? <Text style={styles.icon}>{icon}</Text> : null}
-        <Text style={TEXT.labelMedium} numberOfLines={1}>{label}</Text>
+        <Text style={[TEXT.labelMedium, styles.label]} numberOfLines={1}>{label}</Text>
       </View>
       <Text style={[TEXT.headlineSmall, { color }]}>{value}</Text>
       {sub ? <Text style={[TEXT.bodySmall, styles.sub]}>{sub}</Text> : null}
@@ -37,5 +37,6 @@ const styles = StyleSheet.create({
   },
   labelRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
   icon: { fontSize: 12, marginRight: 4, color: M3.onSurfaceVariant },
-  sub: { color: M3.outline, marginTop: 2 },
+  label: { color: M3.onSurfaceVariant },
+  sub: { color: M3.onSurfaceVariant, marginTop: 2 },
 });

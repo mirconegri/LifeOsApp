@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   hint: {
-    color: M3.outline,
+    color: M3.onSurfaceVariant,
     marginTop: SPACING.sm,
     paddingHorizontal: 4,
   },
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.lg,
   },
   version: {
-    color: M3.outline,
+    color: M3.onSurfaceVariant,
     textAlign: 'center',
     marginTop: SPACING.xl,
     paddingHorizontal: 4,

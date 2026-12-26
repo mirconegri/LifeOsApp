@@ -353,7 +353,7 @@ export default function UniScreen({ exams, setExams, totalCredits }) {
           <TextInput
             style={[styles.input, TEXT.bodyLarge]}
             placeholder={`CFU for this exam (${SIM_MIN_CREDITS}–${SIM_MAX_CREDITS})`}
-            placeholderTextColor={M3.outline}
+            placeholderTextColor={M3.onSurfaceVariant}
             keyboardType="numeric"
             value={simCredits}
             onChangeText={v => setSimCredits(v.replace(/[^0-9]/g, ''))}
@@ -513,7 +513,7 @@ export default function UniScreen({ exams, setExams, totalCredits }) {
             <Text style={styles.fieldLabel}>Exam name *</Text>
             <TextInput
               placeholder="e.g. Analysis 1"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formName}
               onChangeText={setFormName}
               style={[styles.input, TEXT.bodyLarge]}
@@ -523,7 +523,7 @@ export default function UniScreen({ exams, setExams, totalCredits }) {
             <Text style={styles.fieldLabel}>Credits (3–15) *</Text>
             <TextInput
               placeholder="e.g. 9"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formCredits}
               onChangeText={v => setFormCredits(v.replace(/[^0-9]/g, ''))}
               keyboardType="numeric"
@@ -628,7 +628,7 @@ const styles = StyleSheet.create({
   ringValue: { color: M3.onSurface },
   ringLabel: { color: M3.onSurfaceVariant, marginTop: 1 },
   overviewStats: { flex: 1 },
-  overviewMeta: { color: M3.outline, marginTop: 6 },
+  overviewMeta: { color: M3.onSurfaceVariant, marginTop: 6 },
 
   // Simulator
   blockTitle: { color: M3.onSurface, marginTop: SPACING.md, marginBottom: 8 },
@@ -645,8 +645,8 @@ const styles = StyleSheet.create({
   simResultItem: { alignItems: 'center', flex: 1, minWidth: 90 },
   simResultLabel: { color: M3.onSurfaceVariant, marginBottom: 4, textAlign: 'center' },
   simResultVal: { textAlign: 'center' },
-  simDelta: { color: M3.outline },
-  simHint: { color: M3.outline, textAlign: 'center', paddingVertical: 8 },
+  simDelta: { color: M3.onSurfaceVariant },
+  simHint: { color: M3.onSurfaceVariant, textAlign: 'center', paddingVertical: 8 },
 
   // Filled form fields: surfaceContainerHigh, radius 16, no border, label above.
   input: {

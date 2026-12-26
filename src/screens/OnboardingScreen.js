@@ -180,7 +180,7 @@ export default function OnboardingScreen({ onComplete }) {
               <TextInput
                 style={[styles.input, TEXT.bodyLarge]}
                 placeholder="Your name"
-                placeholderTextColor={M3.outline}
+                placeholderTextColor={M3.onSurfaceVariant}
                 value={name}
                 onChangeText={setName}
                 autoFocus
@@ -206,7 +206,7 @@ export default function OnboardingScreen({ onComplete }) {
               <TextInput
                 style={[styles.input, TEXT.bodyLarge]}
                 placeholder="Degree course (e.g. Computer Science)"
-                placeholderTextColor={M3.outline}
+                placeholderTextColor={M3.onSurfaceVariant}
                 value={course}
                 onChangeText={setCourse}
                 autoFocus
@@ -423,7 +423,7 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   localNote: {
-    color: M3.outline,
+    color: M3.onSurfaceVariant,
     marginTop: SPACING.xs,
   },
 

@@ -308,7 +308,7 @@ export default function FinancesScreen({ finances, setFinances }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="e.g. Weekly groceries"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formDesc}
               onChangeText={setFormDesc}
               autoFocus
@@ -318,7 +318,7 @@ export default function FinancesScreen({ finances, setFinances }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="0.00"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               keyboardType="numeric"
               value={formAmount}
               onChangeText={setFormAmount}
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   clearAllText: { color: M3.error },
 
   groupBlock: { marginBottom: SPACING.md },
-  groupDate: { color: M3.outline, marginBottom: 6, marginLeft: 4 },
+  groupDate: { color: M3.onSurfaceVariant, marginBottom: 6, marginLeft: 4 },
   group: { gap: 2 },
   txTrailing: { alignItems: 'flex-end', gap: 2 },
   txDelete: { borderRadius: SHAPE.full },

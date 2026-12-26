@@ -246,7 +246,7 @@ export default function GroceriesScreen({ groceries, setGroceries }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="What do you need to buy?"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formText}
               onChangeText={setFormText}
               autoFocus
@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   itemText: { flex: 1, color: M3.onSurface },
-  itemTextDone: { textDecorationLine: 'line-through', color: M3.outline },
+  itemTextDone: { textDecorationLine: 'line-through', color: M3.onSurfaceVariant },
   deleteBtn: { borderRadius: SHAPE.full },
   deleteBtnContent: { padding: 6, borderRadius: SHAPE.full },
 

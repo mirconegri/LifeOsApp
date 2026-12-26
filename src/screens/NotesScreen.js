@@ -245,7 +245,7 @@ export default function NotesScreen({ notes, setNotes }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="Title..."
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formTitle}
               onChangeText={setFormTitle}
             />
@@ -254,7 +254,7 @@ export default function NotesScreen({ notes, setNotes }) {
             <TextInput
               style={[styles.input, styles.contentInput, TEXT.bodyLarge]}
               placeholder="Write something brilliant..."
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formContent}
               onChangeText={setFormContent}
               multiline
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
     minHeight: 40,
     marginTop: 4,
   },
-  reorderHint: { color: M3.outline },
+  reorderHint: { color: M3.onSurfaceVariant },
   clearAll: { borderRadius: SHAPE.full, marginLeft: 'auto' },
   clearAllContent: {
     paddingHorizontal: SPACING.sm,

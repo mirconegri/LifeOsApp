@@ -87,7 +87,7 @@ export function TagInput({ tags, onChangeTags, allKnownTags = [], placeholder = 
         ref={inputRef}
         style={[styles.input, TEXT.bodyLarge]}
         placeholder={placeholder}
-        placeholderTextColor={M3.outline}
+        placeholderTextColor={M3.onSurfaceVariant}
         value={query}
         onChangeText={handleChangeText}
         onFocus={() => setFocused(true)}

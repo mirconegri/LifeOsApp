@@ -290,7 +290,7 @@ export default function GoalsScreen({ goals, setGoals }) {
                       <Icon
                         name="calendar"
                         size={12}
-                        color={isExpired ? M3.error : M3.outline}
+                        color={isExpired ? M3.error : M3.onSurfaceVariant}
                       />
                       <Text
                         style={[TEXT.labelSmall, styles.deadline, isExpired && styles.deadlineExpired]}
@@ -354,7 +354,7 @@ export default function GoalsScreen({ goals, setGoals }) {
                 value={String(ob.progress)}
                 onChangeText={v => setDirectProgress(ob.id, v)}
                 keyboardType="decimal-pad"
-                placeholderTextColor={M3.outline}
+                placeholderTextColor={M3.onSurfaceVariant}
               />
 
               <SpringPressable
@@ -427,7 +427,7 @@ export default function GoalsScreen({ goals, setGoals }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="e.g. Run a half marathon"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={title}
               onChangeText={setTitle}
             />
@@ -436,7 +436,7 @@ export default function GoalsScreen({ goals, setGoals }) {
             <TextInput
               style={[styles.input, styles.noteInput, TEXT.bodyLarge]}
               placeholder="More details about this goal..."
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={description}
               onChangeText={setDescription}
               multiline
@@ -449,7 +449,7 @@ export default function GoalsScreen({ goals, setGoals }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="e.g. 21"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={targetInput}
               onChangeText={setTargetInput}
               keyboardType="decimal-pad"
@@ -462,7 +462,7 @@ export default function GoalsScreen({ goals, setGoals }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="e.g. 0"
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={currentProgress}
               onChangeText={setCurrentProgress}
               keyboardType="decimal-pad"
@@ -566,7 +566,7 @@ const styles = StyleSheet.create({
   cardTitleTapContent: { paddingVertical: 2, borderRadius: SHAPE.md },
   titleLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   obTitle: { flex: 1, color: M3.onSurface },
-  obDone: { textDecorationLine: 'line-through', color: M3.outline },
+  obDone: { textDecorationLine: 'line-through', color: M3.onSurfaceVariant },
   obDesc: { color: M3.onSurfaceVariant, marginTop: 4 },
   obMeta: {
     flexDirection: 'row',
@@ -576,7 +576,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   deadlineRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  deadline: { color: M3.outline },
+  deadline: { color: M3.onSurfaceVariant },
   deadlineExpired: { color: M3.error },
   trashBtn: { borderRadius: SHAPE.full, marginLeft: 4 },
   trashBtnContent: { padding: 6, borderRadius: SHAPE.full },
@@ -644,7 +644,7 @@ const styles = StyleSheet.create({
   footerBtn: { flex: 1 },
   footerPrimary: { flex: 1.4 },
   fieldLabel: { color: M3.onSurfaceVariant, marginBottom: 6, marginTop: 4 },
-  fieldHint: { color: M3.outline, marginBottom: 8 },
+  fieldHint: { color: M3.onSurfaceVariant, marginBottom: 8 },
   input: {
     backgroundColor: M3.surfaceContainerHigh,
     borderRadius: SHAPE.lg,

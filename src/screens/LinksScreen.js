@@ -213,7 +213,7 @@ export default function LinksScreen({ links, setLinks }) {
                       icon="flame"
                       size={36}
                       tone={l.starred ? MODULE_TONES.links.container : 'surfaceContainerHigh'}
-                      color={l.starred ? MODULE_TONES.links.on : M3.outline}
+                      color={l.starred ? MODULE_TONES.links.on : M3.onSurfaceVariant}
                       onPress={() => toggleStarred(l.id)}
                       accessibilityLabel={l.starred ? `Unstar ${l.name}` : `Star ${l.name}`}
                     />
@@ -271,7 +271,7 @@ export default function LinksScreen({ links, setLinks }) {
                 <TextInput
                   style={[styles.input, styles.iconInput, TEXT.titleLarge]}
                   placeholder="Icon"
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   value={formIcon}
                   onChangeText={setFormIcon}
                   maxLength={2}
@@ -282,7 +282,7 @@ export default function LinksScreen({ links, setLinks }) {
                 <TextInput
                   style={[styles.input, TEXT.bodyLarge]}
                   placeholder="Site name..."
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   value={formName}
                   onChangeText={setFormName}
                 />
@@ -293,7 +293,7 @@ export default function LinksScreen({ links, setLinks }) {
             <TextInput
               style={[styles.input, TEXT.bodyLarge]}
               placeholder="URL (e.g. google.com)..."
-              placeholderTextColor={M3.outline}
+              placeholderTextColor={M3.onSurfaceVariant}
               value={formUrl}
               onChangeText={setFormUrl}
               keyboardType="url"
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   sectionLabel: { color: M3.onSurfaceVariant },
-  reorderHint: { color: M3.outline, marginBottom: 6 },
+  reorderHint: { color: M3.onSurfaceVariant, marginBottom: 6 },
   clearAll: { borderRadius: SHAPE.full },
   clearAllContent: {
     paddingHorizontal: SPACING.sm,

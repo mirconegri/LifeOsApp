@@ -350,6 +350,7 @@ The following are explicitly planned and not yet implemented. Play Store publica
 
 | Version | Date | Highlights |
 |---|---|---|
+| `v1.3` | Dec 2026 | Expo SDK 58 upgrade (React Native 0.88); text contrast fix: task titles and stat labels rendered without a colour are readable again, and secondary text no longer uses the border-only outline role |
 | `v1.2` | Oct 2026 | Local-first release: Firebase and all cloud sign-in removed, every optional section can be switched off without touching its data, and all data exports to and imports from a readable JSON file. Material 3 Expressive redesign: tonal surfaces, floating nav, focus hero pager, credits ring, fixed Home layout; study heatmap present in Stats (last 12 weeks) |
 | `v1.1.2` | Sept 2026 | Drag-to-reorder and Grade Simulator fixes (in progress); drawer safe-area padding adjustments |
 | `v1.1.1` | Aug 2026 | Left-side drawer redesign, full English localization, per-screen Clear All action, black splash screen, Study Heatmap removed from Stats |

@@ -196,7 +196,7 @@ export function DatePicker({ value, onChange, mode = 'any', maxYearsBack = 5, la
                           styles.dayText,
                           selected && { color: M3.onPrimary },
                           isToday && !selected && { color: M3.primary },
-                          disabled && { color: M3.outline },
+                          disabled && { color: M3.onSurfaceVariant },
                         ]}>
                           {day}
                         </Text>

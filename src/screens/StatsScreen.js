@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   emptyText: { color: M3.onSurfaceVariant, textAlign: 'center', paddingVertical: 20 },
-  caption: { color: M3.outline, textAlign: 'center', marginTop: 10 },
+  caption: { color: M3.onSurfaceVariant, textAlign: 'center', marginTop: 10 },
 
   missionItem: { marginBottom: 14 },
   missionLabelRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },

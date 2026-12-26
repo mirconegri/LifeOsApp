@@ -127,7 +127,7 @@ export function GradeSelector({ value, onChange, placeholder = 'Grade (18–30L)
         <TextInput
           style={[styles.input, TEXT.bodyLarge]}
           placeholder={placeholder}
-          placeholderTextColor={M3.outline}
+          placeholderTextColor={M3.onSurfaceVariant}
           value={text}
           onChangeText={handleChangeText}
           onFocus={() => {

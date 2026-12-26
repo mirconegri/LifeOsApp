@@ -381,7 +381,7 @@ export default function JournalScreen({ journal, setJournal }) {
                           contentStyle={styles.taskInfoContent}
                           accessibilityLabel={`Edit ${t.text}`}
                         >
-                          <Text style={[TEXT.titleMedium, t.done && styles.taskTextStriked]} numberOfLines={1}>
+                          <Text style={[TEXT.titleMedium, styles.taskText, t.done && styles.taskTextStriked]} numberOfLines={1}>
                             {t.text}
                           </Text>
                           {t.subject ? (
@@ -435,7 +435,7 @@ export default function JournalScreen({ journal, setJournal }) {
             ref={composerInputRef}
             style={[styles.composerInput, TEXT.bodyLarge]}
             placeholder="Add a task..."
-            placeholderTextColor={M3.outline}
+            placeholderTextColor={M3.onSurfaceVariant}
             value={composerText}
             onChangeText={setComposerText}
             onSubmitEditing={submitComposer}
@@ -545,14 +545,14 @@ export default function JournalScreen({ journal, setJournal }) {
                   onChangeText={setFormIcon}
                   maxLength={2}
                   placeholder="🌟"
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   textAlign="center"
                 />
                 <Text style={styles.fieldLabel}>Habit name *</Text>
                 <TextInput
                   style={[styles.input, TEXT.bodyLarge]}
                   placeholder="e.g. Read 20 pages"
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   value={formText}
                   onChangeText={setFormText}
                   autoFocus
@@ -564,7 +564,7 @@ export default function JournalScreen({ journal, setJournal }) {
                 <TextInput
                   style={[styles.input, TEXT.bodyLarge]}
                   placeholder="What do you need to do?"
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   value={formText}
                   onChangeText={setFormText}
                   autoFocus
@@ -573,7 +573,7 @@ export default function JournalScreen({ journal, setJournal }) {
                 <TextInput
                   style={[styles.input, TEXT.bodyLarge]}
                   placeholder="Optional"
-                  placeholderTextColor={M3.outline}
+                  placeholderTextColor={M3.onSurfaceVariant}
                   value={formSubject}
                   onChangeText={setFormSubject}
                 />
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
   addHabit: { borderRadius: SHAPE.full },
   addHabitContent: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: SHAPE.full },
   addHabitLink: { color: M3.primary },
-  reorderHint: { color: M3.outline, marginBottom: 6 },
+  reorderHint: { color: M3.onSurfaceVariant, marginBottom: 6 },
 
   // Grouped task rows: tonal surface, 20 radius, 2 px gap between rows.
   taskCard: {
@@ -679,7 +679,8 @@ const styles = StyleSheet.create({
   },
   taskInfo: { flex: 1 },
   taskInfoContent: { paddingVertical: 2 },
-  taskTextStriked: { textDecorationLine: 'line-through', color: M3.outline },
+  taskText: { color: M3.onSurface },
+  taskTextStriked: { textDecorationLine: 'line-through', color: M3.onSurfaceVariant },
   taskSubject: { color: M3.onSurfaceVariant, marginTop: 1 },
   trashBtn: { borderRadius: SHAPE.full },
   trashBtnContent: { padding: 6, borderRadius: SHAPE.full },
